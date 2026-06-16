@@ -270,8 +270,8 @@ export function ResourceManager<T extends { id: string }>(props: ResourceManager
 
       {modalOpen && (
         <ModalPortal>
-        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/30 p-4" onClick={() => setModalOpen(false)}>
-          <div className="w-full max-w-lg rounded-xl bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" onClick={() => setModalOpen(false)}>
+          <div className="max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <h2 className="mb-4 text-[16px] font-semibold">{editing ? "Edit" : "New"} — {title}</h2>
             <div className="space-y-3">
               {fields.map((field) => (
