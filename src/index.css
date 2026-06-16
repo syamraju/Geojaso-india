@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* ========================================================================
+   DPCMS Admin Portal — KurlBot-inspired Warm Gradient Design
+   Warm cream bg, glass sidebar, smooth transitions, DM Sans font,
+   pill buttons, gradient cards, soft shadows
+   ======================================================================== */
+
+@theme inline {
+  /* --- Surface & Background (warm cream) --- */
+  --color-background: #fefbf7;
+  --color-foreground: #1c1714;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #1c1714;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1c1714;
+
+  /* --- Primary (warm teal-blue) --- */
+  --color-primary: #2563eb;
+  --color-primary-foreground: #ffffff;
+
+  /* --- Secondary --- */
+  --color-secondary: #f4f2ee;
+  --color-secondary-foreground: #1c1714;
+
+  /* --- Muted --- */
+  --color-muted: #f4f2ee;
+  --color-muted-foreground: #78716c;
+
+  /* --- Accent (lime green CTA) --- */
+  --color-accent: #daf46c;
+  --color-accent-foreground: #1c1714;
+
+  /* --- Destructive --- */
+  --color-destructive: #e22c38;
+  --color-destructive-foreground: #ffffff;
+
+  /* --- Borders & Inputs (very soft) --- */
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-input: rgba(0, 0, 0, 0.08);
+  --color-ring: #2563eb;
+
+  /* --- Sidebar (light glass) --- */
+  --color-sidebar-background: rgba(255, 255, 255, 0.72);
+  --color-sidebar-foreground: #1c1714;
+  --color-sidebar-primary: #2563eb;
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: rgba(0, 0, 0, 0.04);
+  --color-sidebar-accent-foreground: #1c1714;
+  --color-sidebar-border: rgba(0, 0, 0, 0.06);
+  --color-sidebar-ring: #2563eb;
+
+  /* --- Radius (generous, smooth) --- */
+  --radius: 0.75rem;
+
+  /* --- Typography (DM Sans body, Georgia headings) --- */
+  --font-sans: "DM Sans", "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: "Georgia", "Times New Roman", "Palatino Linotype", serif;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* --- Georgia for all headings & subheadings --- */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* --- Utility: apply heading font to non-semantic heading elements --- */
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* --- Smooth transitions on everything --- */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* --- Focus rings (soft blue) --- */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius);
+  }
+}
+
+/* --- Fade-in animation for page content --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out both;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.3s ease-out both;
+}
+
+/* Stagger children animation */
+.stagger-children > * {
+  animation: fadeInUp 0.4s ease-out both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+
+/* --- Scrollbar (thin, warm) --- */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.12);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* --- Glass effect utility --- */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* --- Gradient card surface --- */
+.card-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #fbf8f4 100%);
+}

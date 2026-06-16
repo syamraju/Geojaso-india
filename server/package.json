@@ -1,0 +1,22 @@
+{
+  "name": "dpcms-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DPCMS backend — Express + SQLite, DPDP Act 2023 compliant API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

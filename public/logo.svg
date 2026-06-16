@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="grad1" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <clipPath id="clip-1">
+      <path d="M80 40 H220 V280 Q220 300 200 300 H80 V40Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- "1" character with gradient -->
+  <path d="M100 60 H200 Q210 60 210 70 V160 L190 160 V250 Q190 260 180 260 H100 Q90 260 90 250 V70 Q90 60 100 60Z
+           M130 90 V130 H180 V90 Z" fill="url(#grad1)"/>
+
+  <!-- Dot matrix pattern (bottom-left of the 1) -->
+  <g fill="#DC2626">
+    <!-- Row 1 -->
+    <circle cx="110" cy="290" r="10"/>
+    <circle cx="140" cy="290" r="10"/>
+    <circle cx="170" cy="290" r="10"/>
+    <circle cx="200" cy="290" r="10"/>
+    <!-- Row 2 -->
+    <circle cx="110" cy="320" r="10"/>
+    <circle cx="140" cy="320" r="10"/>
+    <circle cx="170" cy="320" r="10"/>
+    <circle cx="200" cy="320" r="10"/>
+    <!-- Row 3 -->
+    <circle cx="110" cy="350" r="10"/>
+    <circle cx="140" cy="350" r="10"/>
+    <circle cx="170" cy="350" r="10"/>
+    <circle cx="200" cy="350" r="10"/>
+    <!-- Row 4 -->
+    <circle cx="110" cy="380" r="10"/>
+    <circle cx="140" cy="380" r="10"/>
+    <circle cx="170" cy="380" r="10"/>
+    <circle cx="200" cy="380" r="10"/>
+    <!-- Row 5 -->
+    <circle cx="140" cy="410" r="10"/>
+    <circle cx="170" cy="410" r="10"/>
+    <circle cx="200" cy="410" r="10"/>
+    <!-- Row 6 -->
+    <circle cx="170" cy="440" r="10"/>
+    <circle cx="200" cy="440" r="10"/>
+  </g>
+
+  <!-- Gradient dots (transition from 1 to dots) -->
+  <g fill="url(#grad1)">
+    <circle cx="155" cy="265" r="11"/>
+    <circle cx="185" cy="265" r="11"/>
+    <circle cx="140" cy="265" r="9"/>
+  </g>
+
+  <!-- "k" character in dark red -->
+  <path d="M260 120 H330 V240 L400 120 H475 L385 260 L480 430 H400 L330 300 V430 H260 V120Z" fill="#9B1B30"/>
+
+  <!-- "k" bottom curve/arrow -->
+  <path d="M330 430 Q330 470 370 470 H430 Q470 470 470 430 L480 430 H400 L330 300 V430Z" fill="#9B1B30"/>
+</svg>
